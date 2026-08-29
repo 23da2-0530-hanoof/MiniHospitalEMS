@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ampara Mini Hospital EMS - Data Structures Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M2 12h20M19 12a7 7 0 0 1-14 0"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Ampara Hospital EMS</h1>
+                    <span class="sub">Java Data Structures Engine</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="tab-bst">
+                    <span class="nav-icon">🌲</span>
+                    <span class="nav-label">Patient BST</span>
+                    <span class="badge" id="badge-bst">0</span>
+                </button>
+                <button class="nav-item" data-tab="tab-queue">
+                    <span class="nav-icon">🚨</span>
+                    <span class="nav-label">Emergency Queue</span>
+                    <span class="badge badge-warning" id="badge-queue">0</span>
+                </button>
+                <button class="nav-item" data-tab="tab-stack">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-label">Treatment Stack</span>
+                    <span class="badge badge-purple" id="badge-stack">0</span>
+                </button>
+                <button class="nav-item" data-tab="tab-linkedlist">
+                    <span class="nav-icon">🔗</span>
+                    <span class="nav-label">Visit Linked List</span>
+                </button>
+                <button class="nav-item" data-tab="tab-logs">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Java System Logs</span>
+                </button>
+            </nav>
+
+            <div class="system-status-card">
+                <div class="status-indicator online"></div>
+                <div class="status-info">
+                    <span class="status-title">Engine Active</span>
+                    <span class="status-detail">Ampara Hospital EMS Java Server</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Workspace -->
+        <main class="main-content">
+            <!-- Top Metric Cards -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2>Ampara Hospital Emergency Command Center</h2>
+                    <p>Emergency unit simulation powered by custom Java Binary Search Tree, Queue, Stack & Linked List</p>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-card cyan">
+                        <div class="metric-header">
+                            <span>BST Patients</span>
+                            <div class="metric-icon">🌲</div>
+                        </div>
+                        <div class="metric-value" id="stat-bst-count">0</div>
+                        <div class="metric-sub">Key: Patient ID</div>
+                    </div>
+                    <div class="metric-card amber">
+                        <div class="metric-header">
+                            <span>Queue Waiting</span>
+                            <div class="metric-icon">🚨</div>
+                        </div>
+                        <div class="metric-value" id="stat-queue-count">0</div>
+                        <div class="metric-sub">FIFO Triage Line</div>
+                    </div>
+                    <div class="metric-card purple">
+                        <div class="metric-header">
+                            <span>Stack Treatments</span>
+                            <div class="metric-icon">📚</div>
+                        </div>
+                        <div class="metric-value" id="stat-stack-count">0</div>
+                        <div class="metric-sub">LIFO Completed Log</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab Content Panels -->
+
+            <!-- 1. BST Tab -->
+            <section class="tab-panel active" id="tab-bst">
+                <div class="panel-header">
+                    <div>
+                        <h3>Patient Records — Binary Search Tree (BST)</h3>
+                        <p>Patients are indexed by Patient ID. Enables O(log N) insert, search, delete, and ascending In-Order Traversal.</p>
+                    </div>
+                    <div class="panel-actions">
+                        <button class="btn btn-outline" id="btn-search-patient-modal">🔍 Search Patient</button>
+                        <button class="btn btn-primary" id="btn-add-patient-modal">+ New Patient</button>
+                    </div>
+                </div>
+
+                <div class="split-view">
+                    <!-- Tree Visualization Panel -->
+                    <div class="glass-card visualizer-card">
+                        <div class="card-header">
+                            <h4>Dynamic BST Visualizer</h4>
+                            <span class="tag">Tree Hierarchy View</span>
+                        </div>
+                        <div class="tree-container" id="bst-tree-render">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- In-Order Traversal List Panel -->
+                    <div class="glass-card list-card">
+                        <div class="card-header">
+                            <h4>In-Order Traversal (Sorted Ascending by Patient ID)</h4>
+                            <span class="tag tag-accent">Sorted Ascending Order</span>
+                        </div>
+                        <div class="patient-list" id="bst-inorder-list">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Queue Tab -->
+            <section class="tab-panel" id="tab-queue">
+                <div class="panel-header">
+                    <div>
+                        <h3>Emergency Unit Queue — FIFO (First-In, First-Out)</h3>
+                        <p>Manages incoming emergency patients waiting for treatment. First patient to arrive is first to be treated.</p>
+                    </div>
+                    <div class="panel-actions">
+                        <button class="btn btn-warning" id="btn-enqueue-modal">📥 Enqueue Patient</button>
+                        <button class="btn btn-success" id="btn-dequeue-action">🩺 Treat Next Patient (Dequeue)</button>
+                    </div>
+                </div>
+
+                <div class="glass-card visualizer-card">
+                    <div class="card-header">
+                        <h4>Live Emergency Waiting Line</h4>
+                        <span class="tag tag-amber">Front -> Rear</span>
+                    </div>
+                    <div class="queue-container" id="queue-visual-render">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Stack Tab -->
+            <section class="tab-panel" id="tab-stack">
+                <div class="panel-header">
+                    <div>
+                        <h3>Treatment History — Stack LIFO (Last-In, First-Out)</h3>
+                        <p>Stores completed emergency treatment records. The most recently completed treatment is at the top of the stack.</p>
+                    </div>
+                    <div class="panel-actions">
+                        <button class="btn btn-danger" id="btn-pop-stack-action">📤 Pop Top Treatment</button>
+                    </div>
+                </div>
+
+                <div class="glass-card visualizer-card">
+                    <div class="card-header">
+                        <h4>Treatment History Stack Tower</h4>
+                        <span class="tag tag-purple">Top of Stack</span>
+                    </div>
+                    <div class="stack-container" id="stack-visual-render">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Linked List Tab -->
+            <section class="tab-panel" id="tab-linkedlist">
+                <div class="panel-header">
+                    <div>
+                        <h3>Patient Visit History — Singly Linked List</h3>
+                        <p>Each patient maintains a Singly Linked List storing previous hospital visits (`Head -> Visit Node -> Next -> Null`).</p>
+                    </div>
+                    <div class="panel-actions">
+                        <select id="select-patient-linkedlist" class="form-control select-patient">
+                            <!-- Populated dynamically -->
+                        </select>
+                        <button class="btn btn-primary" id="btn-add-visit-modal">+ Add Visit Record</button>
+                    </div>
+                </div>
+
+                <div class="glass-card visualizer-card">
+                    <div class="card-header">
+                        <h4 id="linkedlist-title">Selected Patient Visit Nodes</h4>
+                        <span class="tag tag-cyan">Singly Linked List Chain</span>
+                    </div>
+                    <div class="linkedlist-container" id="linkedlist-visual-render">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. System Execution Logs Tab -->
+            <section class="tab-panel" id="tab-logs">
+                <div class="panel-header">
+                    <div>
+                        <h3>Java Engine Execution Console Logs</h3>
+                        <p>Real-time execution log output from the Java backend monitoring pointer movements and DS operations.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card console-card">
+                    <div class="console-header">
+                        <div class="console-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="console-title">HospitalManager.java Execution Output</span>
+                    </div>
+                    <div class="console-body" id="console-log-body">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Add Patient Modal -->
+    <div class="modal-overlay" id="modal-add-patient">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Register New Patient (Insert into BST)</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="form-add-patient">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Patient ID (BST Key)</label>
+                        <input type="number" id="inp-patient-id" required placeholder="e.g. 107" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="inp-patient-name" required placeholder="e.g. Sithum Perera" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="inp-patient-age" required placeholder="e.g. 32" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="text" id="inp-patient-contact" required placeholder="e.g. +94 77 123 4567" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Medical Condition</label>
+                        <input type="text" id="inp-patient-condition" required placeholder="e.g. Dengue High Fever" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Triage Level</label>
+                        <select id="inp-patient-triage" class="form-control">
+                            <option value="Critical">Critical (Immediate)</option>
+                            <option value="Urgent">Urgent (High Priority)</option>
+                            <option value="Standard" selected>Standard (Routine ER)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-close-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Insert into BST</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Patient Modal -->
+    <div class="modal-overlay" id="modal-search-patient">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Search Patient in BST</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Enter Patient ID</label>
+                <div class="input-inline">
+                    <input type="number" id="inp-search-id" placeholder="e.g. 105" class="form-control">
+                    <button class="btn btn-primary" id="btn-search-exec">Search BST</button>
+                </div>
+            </div>
+            <div id="search-result-box" class="search-result-box"></div>
+        </div>
+    </div>
+
+    <!-- Enqueue Modal -->
+    <div class="modal-overlay" id="modal-enqueue">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Enqueue Patient to ER Queue</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="form-enqueue">
+                <div class="form-group">
+                    <label>Select Registered Patient</label>
+                    <select id="select-enqueue-patient" class="form-control"></select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-close-btn">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Enqueue to Queue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Visit Modal -->
+    <div class="modal-overlay" id="modal-add-visit">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Add Visit Record (Singly Linked List)</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="form-add-visit">
+                <div class="form-group">
+                    <label>Visit Date</label>
+                    <input type="date" id="inp-visit-date" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" id="inp-visit-doctor" placeholder="e.g. Dr. Hanoof" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Diagnosis</label>
+                    <input type="text" id="inp-visit-diagnosis" placeholder="e.g. Bronchial Asthma" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Treatment Administered</label>
+                    <input type="text" id="inp-visit-treatment" placeholder="e.g. Nebulizer & IV Antibiotics" required class="form-control">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-close-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Node to Head</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
