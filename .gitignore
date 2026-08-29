@@ -1,0 +1,29 @@
+# Compiled Java files
+*.class
+
+# Package Files
+*.jar
+*.war
+*.ear
+
+# Output / Binary directory
+bin/
+out/
+build/
+target/
+
+# IDE files and workspace settings
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
